@@ -11,19 +11,27 @@ export function CartProvider({ children }) {
   useEffect(() => { saveCart(cartItems); }, [cartItems]);
 
   const addToCart = useCallback((product, quantity = 1) => {
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
-      if (existing) {
-        const newQty = Math.min(existing.quantity + quantity, product.stock || 99);
-        toast.success(`Updated quantity to ${newQty}`);
-        return prev.map((item) =>
-          item.product.id === product.id ? { ...item, quantity: newQty } : item
-        );
-      }
+    const maxQty = product.stock || 99;
+    const existing = cartItems.find((item) => item.product.id === product.id);
+
+    // The updater stays pure: React may run it twice in StrictMode
+    setCartItems((prev) =>
+      prev.some((item) => item.product.id === product.id)
+        ? prev.map((item) =>
+            item.product.id === product.id
+              ? { ...item, quantity: Math.min(item.quantity + quantity, maxQty) }
+              : item
+          )
+        : [...prev, { product, quantity }]
+    );
+
+    // Side effects such as toasts go outside the updater, so they run once
+    if (existing) {
+      toast.success(`Updated quantity to ${Math.min(existing.quantity + quantity, maxQty)}`);
+    } else {
       toast.success('Added to cart!');
-      return [...prev, { product, quantity }];
-    });
-  }, []);
+    }
+  }, [cartItems]);
 
   const removeFromCart = useCallback((productId) => {
     setCartItems((prev) => prev.filter((item) => item.product.id !== productId));
