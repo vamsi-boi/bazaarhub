@@ -7,15 +7,17 @@
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-A modern, responsive, full-stack e-commerce web application built with **React.js**, **Vite**, and **Tailwind CSS**. Features a complete shopping experience from browsing to checkout — inspired by large-scale Indian e-commerce platforms but with an **original brand identity and design**.
+A modern, responsive e-commerce frontend built with **React.js**, **Vite**, and **Tailwind CSS**. Features a complete shopping experience from browsing to checkout — inspired by large-scale Indian e-commerce platforms but with an **original brand identity and design**.
 
-[🚀 Live Demo](#getting-started) · [📸 Screenshots](#screenshots) · [✨ Features](#features) · [🛠️ Tech Stack](#tech-stack)
+There is no backend of its own: product data comes from the public DummyJSON API, and the cart, wishlist, orders and login are stored in the browser with LocalStorage. Login and payments are simulated.
+
+[🚀 Getting Started](#getting-started) · [🗺️ Pages](#pages) · [✨ Features](#features) · [🛠️ Tech Stack](#tech-stack)
 
 </div>
 
 ---
 
-## 📸 Screenshots
+## 🗺️ Pages
 
 | Home Page | Product Listing | Product Details |
 |:---------:|:---------------:|:---------------:|
@@ -30,7 +32,7 @@ A modern, responsive, full-stack e-commerce web application built with **React.j
 ## ✨ Features
 
 ### 🛍️ Core Shopping
-- **Dynamic Product Catalog** — Fetches 194 real products from DummyJSON API
+- **Dynamic Product Catalog** — Loads products from the DummyJSON API (the listing page loads the first 100 and filters them in the browser)
 - **Advanced Search** — Live search with suggestions, search history, and debouncing
 - **Category Filtering** — Browse 24 product categories
 - **Smart Filters** — Filter by price range, rating, and category
@@ -92,7 +94,7 @@ A modern, responsive, full-stack e-commerce web application built with **React.j
 | **React Router v7** | Client-side routing |
 | **Context API** | State management (Cart, Wishlist, Auth, Compare) |
 | **react-hot-toast** | Toast notifications |
-| **DummyJSON API** | Product data (194 products, 24 categories) |
+| **DummyJSON API** | Product data |
 | **LocalStorage** | Data persistence (cart, wishlist, orders, user, addresses) |
 
 ---
