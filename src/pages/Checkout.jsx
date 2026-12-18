@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/delivery';
@@ -19,8 +19,11 @@ export default function Checkout() {
   const [address, setAddress] = useState({ fullName: '', mobile: '', house: '', street: '', city: '', state: '', pin: '' });
   const [errors, setErrors] = useState({});
 
+  // Set when an order is placed, so clearing the cart doesn't redirect to the empty cart page
+  const orderPlaced = useRef(false);
+
   useEffect(() => {
-    if (cartCount === 0) navigate('/cart');
+    if (cartCount === 0 && !orderPlaced.current) navigate('/cart');
     setSavedAddresses(getAddresses());
   }, [cartCount, navigate]);
 
@@ -72,6 +75,7 @@ export default function Checkout() {
       status: 'Processing',
     };
     saveOrder(order);
+    orderPlaced.current = true;
     clearCart();
     toast.success('Order placed successfully!');
     navigate(`/order-success?orderId=${orderId}`);
